@@ -23,6 +23,26 @@ npm run dev        # sem DATABASE_URL usa PGlite (Postgres em WASM) na pasta .da
 5. **Mercado Livre:** crie um app em developers.mercadolivre.com.br e preencha `ML_CLIENT_ID` e `ML_CLIENT_SECRET`.
 6. **Fornecedores reais:** no Google Cloud ative a *Places API (New)* e preencha `GOOGLE_PLACES_KEY`.
 
+## Base de fornecedores (Receita Federal)
+
+A tela **Fornecedores > Encontrar fornecedores** usa arquivos estáticos em `public/fornecedores/<UF>/<cidade>.json`,
+gerados a partir dos Dados Abertos do CNPJ (empresas ativas, com nome fantasia e telefone, classificadas por atividade).
+Para atualizar (uma vez por mês, no computador, leva ~1 hora e baixa ~5 GB):
+
+```
+python3 scripts/fornecedores_rf.py          # baixa, filtra e monta
+git add public/fornecedores && git commit -m "Atualiza fornecedores"
+```
+
+Só guardamos dados de empresa (nome fantasia, bairro, cidade, telefone comercial, CNPJ e ano). A classificação é por código de
+atividade (CNAE), então é uma lista de empresas do ramo, não uma indicação: a tela mostra link de avaliações do Google.
+
+## Lembretes por e-mail
+
+`vercel.json` agenda `/api/cron/lembretes` todo dia às 8h (Brasília). Defina `CRON_SECRET` na Vercel (a Vercel envia o
+cabeçalho `Authorization: Bearer` sozinha). Avisa pagamentos que vencem em até 3 dias (e o do dia anterior não pago),
+fim do teste grátis e convidados sem resposta 7 dias antes do prazo. Cada aviso é enviado uma vez só.
+
 ## Como funciona
 
 - Contas com senha (scrypt) e sessão em cookie httpOnly. Casais e assessores.

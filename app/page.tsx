@@ -12,8 +12,8 @@ import { STYLES } from "@/lib/plan";
 
 const inv: InviteData = { p1: "Marina", p2: "Rafael", date: "2027-06-19", time: "16:30", cerN: "Capela Santa Luzia", cerA: "Rua das Acácias, 120", recN: "Espaço Alameda", recA: "Av. das Palmeiras, 900", dress: "Esporte fino", deadline: "2027-05-15", style: "classico", palette: 0, msg: "Com muita alegria, convidamos vocês para celebrar o nosso casamento.", family: "Família Prado" };
 const FEATURES = [
-  { i: Store, t: "Fornecedores", d: "Cotação, contrato e contato de cada um, com comparação lado a lado." },
-  { i: Wallet, t: "Orçamento e pagamentos", d: "Previsto, fechado e pago por categoria. Parcelas com vencimento e alerta." },
+  { i: Store, t: "Fornecedores da sua cidade", d: "Encontre buffet, foto, música e mais com telefone e WhatsApp. Compare cotações lado a lado." },
+  { i: Wallet, t: "Orçamento e pagamentos", d: "Previsto, fechado e pago por categoria. Aviso por e-mail antes de cada vencimento." },
   { i: Users, t: "Convidados A e B", d: "Segunda chamada quando alguém não pode vir, com faixas de buffet." },
   { i: LayoutGrid, t: "Mesas", d: "Planta do salão arrastável, distribuição automática por família." },
   { i: ListChecks, t: "Checklist por fase", d: "46 tarefas contadas a partir da data, com agenda do mês." },

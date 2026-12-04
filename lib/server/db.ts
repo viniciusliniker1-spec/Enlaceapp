@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, t BIGINT NOT NULL);
 CREATE INDEX IF NOT EXISTS rate_hits_k ON rate_hits (k, t);
 CREATE TABLE IF NOT EXISTS billing (scope TEXT PRIMARY KEY, status TEXT NOT NULL, trial_ends BIGINT NOT NULL, paid_until BIGINT NOT NULL DEFAULT 0, customer_id TEXT, subscription_id TEXT, updated_at BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS webhook_events (id TEXT PRIMARY KEY, t BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS notices (k TEXT PRIMARY KEY, t BIGINT NOT NULL);
 `;
 const g = globalThis as unknown as { __enlaceDrv?: Promise<Driver> };
 async function init(): Promise<Driver> {
