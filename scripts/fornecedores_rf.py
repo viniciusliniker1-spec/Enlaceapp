@@ -42,10 +42,10 @@ RULES = [
     ("Trajes e beleza", {"1412602", "4781400", "1412601"}, R(r"noiv|bridal|ateli|alfaiat|traje|vestido|rigor|dress|casament|gala|festa"), False),
     ("Trajes e beleza", {"9602501", "9602502", "9609201"}, R(r"noiv|maquiag|make ?up|bride|penteado|beauty|sal[aã]o de beleza|hair|studio"), False),
     ("Convites e papelaria", {"1813001", "1813099", "4761003", "5819100"}, R(r"convite|papelaria|personaliz|scrap|lembrancinh|gr[aá]fica|lembran[cç]a|caligraf"), False),
-    ("Transporte", {"4923002", "4929901", "4929902"}, R(r"noiv|casament|limousine|limusine|vintage|cl[aá]ssic|antigo|luxo|carro|locadora|eventos|festa"), False),
+    ("Transporte", {"4923002", "4929901", "4929902"}, R(r"noiv|casament|limousine|limusine|vintage|cl[aá]ssic|antigo|luxo|eventos|festa|van"), False),
 ]
 # nomes que nunca são fornecedores de casamento
-EXCLUI = R(r"editora|software|tecnologia|consultoria|contab|advoc|clinica|cl[ií]nica|odonto|engenharia|imobili|seguros|logistica|log[ií]stica|medicina|farm[aá]c|igreja|minist[eé]rio|assist[eê]ncia t[eé]cnica|autope[cç]as|mudas|agro|viveiro|supermerc|posto de|mec[aâ]nica|hospital|laborat|escola|col[eé]gio|faculdade|associa[cç][aã]o|sindicato|condom[ií]nio|prefeitura|banco|financeira|cart[oó]rio|despachante|ag[eê]ncia digital|marketing|ag[eê]ncia de viagens|turismo")
+EXCLUI = R(r"editora|software|tecnologia|consultoria|contab|advoc|clinica|cl[ií]nica|odonto|engenharia|imobili|seguros|logistica|log[ií]stica|medicina|farm[aá]c|igreja|minist[eé]rio|assist[eê]ncia t[eé]cnica|autope[cç]as|mudas|agro|viveiro|supermerc|posto de|mec[aâ]nica|hospital|laborat|escola|col[eé]gio|faculdade|associa[cç][aã]o|sindicato|condom[ií]nio|prefeitura|banco|financeira|cart[oó]rio|despachante|ag[eê]ncia digital|marketing|ag[eê]ncia de viagens|turismo|logist|intermedia|parque aqu|aquatic|loteamento|construtora|incorporadora|cerealista|transportes|aluguel de carro|rent a car|autom[oó]veis")
 CNAE_ANY = set().union(*[r[1] for r in RULES])
 SMALL = {"de", "da", "do", "das", "dos", "e", "para", "a", "o", "em"}
 
