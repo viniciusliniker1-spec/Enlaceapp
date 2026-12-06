@@ -99,14 +99,14 @@ export async function resolveMercadoLivre(rawUrl: string): Promise<Product | nul
     return { title: j.title ?? "", image: j.pictures?.[0]?.secure_url ?? j.pictures?.[0]?.url ?? (j.thumbnail ?? "").replace("http://", "https://"), price: j.price ?? 0, store: "Mercado Livre", url: j.permalink ?? rawUrl };
   } catch { return null; }
 }
-export interface Place { name: string; address: string; phone: string; rating: number; mapsUrl: string; }
+export interface Place { name: string; address: string; phone: string; rating: number; mapsUrl: string; website: string; }
 /** Fornecedores reais via Google Places (GOOGLE_PLACES_KEY). */
 export async function searchPlaces(q: string): Promise<Place[]> {
   const key = process.env.GOOGLE_PLACES_KEY; if (!key) throw new Error("places_not_configured");
-  const r = await fetch("https://places.googleapis.com/v1/places:searchText", { method: "POST", headers: { "content-type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.rating,places.googleMapsUri" }, body: JSON.stringify({ textQuery: q, languageCode: "pt-BR", maxResultCount: 12 }), signal: AbortSignal.timeout(9000) });
+  const r = await fetch("https://places.googleapis.com/v1/places:searchText", { method: "POST", headers: { "content-type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.rating,places.googleMapsUri,places.websiteUri" }, body: JSON.stringify({ textQuery: q, languageCode: "pt-BR", maxResultCount: 12 }), signal: AbortSignal.timeout(9000) });
   if (!r.ok) { const e = (await r.json().catch(() => ({}))) as { error?: { message?: string; status?: string } }; const st = e.error?.status; throw new Error(st === "PERMISSION_DENIED" ? "O Google recusou a chave. Confirme que a \"Places API (New)\" está ativada, que o faturamento está ligado e que a chave permite essa API." : st === "INVALID_ARGUMENT" ? "A chave do Google parece inválida. Gere outra e confira se foi colada inteira." : `Google Places respondeu ${r.status}${e.error?.message ? `: ${e.error.message}` : ""}`); }
-  const j = (await r.json()) as { places?: { displayName?: { text: string }; formattedAddress?: string; nationalPhoneNumber?: string; rating?: number; googleMapsUri?: string }[] };
-  return (j.places ?? []).map((p) => ({ name: p.displayName?.text ?? "", address: p.formattedAddress ?? "", phone: p.nationalPhoneNumber ?? "", rating: p.rating ?? 0, mapsUrl: p.googleMapsUri ?? "" }));
+  const j = (await r.json()) as { places?: { displayName?: { text: string }; formattedAddress?: string; nationalPhoneNumber?: string; rating?: number; googleMapsUri?: string; websiteUri?: string }[] };
+  return (j.places ?? []).map((p) => ({ name: p.displayName?.text ?? "", address: p.formattedAddress ?? "", phone: p.nationalPhoneNumber ?? "", rating: p.rating ?? 0, mapsUrl: p.googleMapsUri ?? "", website: p.websiteUri ?? "" }));
 }
 
 const BLOCKED_TITLE = /^(mercado libre|mercado livre|robot check|amazon\.com\.br:? ?algo deu errado|algo deu errado|access denied|just a moment|attention required|acesso negado|captcha|erro|403|404)/i;

@@ -6,7 +6,7 @@ export interface Wedding {
   phone: string; ceremonyPlace: string; ceremonyAddr: string; receptionPlace: string; receptionAddr: string;
   dress: string; rsvpDeadline: string; message: string; liveTogether: boolean; homeType: "casa" | "apto"; honeymoon: boolean;
 }
-export interface Vendor { id: string; name: string; category: string; contact: string; phone: string; status: Status; value: number; notes: string; docs: string[]; }
+export interface Vendor { id: string; name: string; category: string; contact: string; phone: string; status: Status; value: number; notes: string; docs: string[]; site?: string; instagram?: string; }
 export interface Payment { id: string; vendorId: string; label: string; amount: number; due: string; method: Method; paid: boolean; paidAt?: string; }
 export interface BudgetCat { id: string; name: string; planned: number; }
 export interface Guest { id: string; name: string; group: string; list: "A" | "B"; rsvp: "pendente" | "confirmado" | "recusado"; fee: "inteira" | "meia" | "isenta"; tableId?: string; phone: string; }

@@ -1,14 +1,16 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Plus, Paperclip, Trash2, MessageCircle, Trophy, Search } from "lucide-react";
+import { Plus, Paperclip, Trash2, MessageCircle, Trophy, Search, Globe } from "lucide-react";
+import { Instagram } from "@/components/brand-icons";
+import { igUrl, siteUrl, igSearch, siteSearch, parseCity } from "@/lib/vendors-dir";
 import { useData } from "@/lib/store";
 import { PageHeader, Modal, Field, Money, Badge, Empty } from "@/components/ui";
 import { VENDOR_CATS } from "@/lib/plan";
 import { cn, uid, brl } from "@/lib/utils";
 import type { Vendor, Status } from "@/lib/types";
 
-const blank = (): Vendor => ({ id: uid(), name: "", category: VENDOR_CATS[1], contact: "", phone: "", status: "cotacao", value: 0, notes: "", docs: [] });
+const blank = (): Vendor => ({ id: uid(), name: "", category: VENDOR_CATS[1], contact: "", phone: "", status: "cotacao", value: 0, notes: "", docs: [], site: "", instagram: "" });
 const TONE = { contratado: "sage", cotacao: "gold", descartado: "muted" } as const; const LBL = { contratado: "Contratado", cotacao: "Em cotação", descartado: "Descartado" };
 export default function Fornecedores() {
   const { d, update } = useData(); const [f, setF] = useState<Vendor | null>(null); const [tab, setTab] = useState<Status | "todos" | "comparar">("todos");
@@ -33,6 +35,9 @@ export default function Fornecedores() {
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <select className="input w-auto py-1 text-xs" value={v.status} onChange={(e) => setStatus(v.id, e.target.value as Status)}>{(Object.keys(LBL) as Status[]).map((s) => <option key={s} value={s}>{LBL[s]}</option>)}</select>
               <button className="btn btn-ghost btn-sm" onClick={() => setF(v)}>Editar</button>
+              {siteUrl(v.site) && <a className="btn btn-ghost btn-sm" href={siteUrl(v.site)} target="_blank" rel="noreferrer"><Globe size={13} />Site</a>}
+              {igUrl(v.instagram) && <a className="btn btn-ghost btn-sm" href={igUrl(v.instagram)} target="_blank" rel="noreferrer"><Instagram size={13} />Instagram</a>}
+              {(!siteUrl(v.site) || !igUrl(v.instagram)) && <a className="text-xs font-semibold text-sage underline" href={!igUrl(v.instagram) ? igSearch(v.name, parseCity(d.wedding.city).city) : siteSearch(v.name, parseCity(d.wedding.city).city)} target="_blank" rel="noreferrer">{!igUrl(v.instagram) ? "Achar Instagram" : "Achar site"}</a>}
               {v.phone && <a className="btn btn-ghost btn-sm" href={`https://wa.me/${v.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer"><MessageCircle size={13} />WhatsApp</a>}
               <button aria-label="Excluir" className="ml-auto p-1.5 text-muted hover:text-terra" onClick={() => confirm("Excluir este fornecedor e os pagamentos dele?") && update((x) => { x.vendors = x.vendors.filter((k) => k.id !== v.id); x.payments = x.payments.filter((p) => p.vendorId !== v.id); })}><Trash2 size={15} /></button>
             </div>
@@ -42,6 +47,7 @@ export default function Fornecedores() {
           <Field label="Nome"><input className="input" autoFocus value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
           <div className="grid grid-cols-2 gap-3"><Field label="Categoria"><select className="input" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}>{VENDOR_CATS.map((c) => <option key={c}>{c}</option>)}</select></Field><Field label="Status"><select className="input" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value as Status })}>{(Object.keys(LBL) as Status[]).map((s) => <option key={s} value={s}>{LBL[s]}</option>)}</select></Field></div>
           <div className="grid grid-cols-2 gap-3"><Field label="Contato"><input className="input" value={f.contact} onChange={(e) => setF({ ...f, contact: e.target.value })} /></Field><Field label="WhatsApp"><input className="input" inputMode="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field></div>
+          <div className="grid grid-cols-2 gap-3"><Field label="Site"><input className="input" value={f.site ?? ""} onChange={(e) => setF({ ...f, site: e.target.value })} placeholder="www.fornecedor.com.br" /></Field><Field label="Instagram"><input className="input" value={f.instagram ?? ""} onChange={(e) => setF({ ...f, instagram: e.target.value })} placeholder="@fornecedor" /></Field></div>
           <Field label="Valor (R$)"><input type="number" className="input" value={f.value} onChange={(e) => setF({ ...f, value: +e.target.value })} /></Field>
           <Field label="Documentos (nomes dos arquivos, separados por vírgula)"><input className="input" value={f.docs.join(", ")} onChange={(e) => setF({ ...f, docs: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) })} placeholder="Proposta.pdf, Contrato.pdf" /></Field>
           <Field label="Anotações"><textarea className="input min-h-20" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>

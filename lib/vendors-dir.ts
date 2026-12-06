@@ -11,3 +11,16 @@ export function parseCity(s: string): { city: string; uf: string } {
 export const fmtCnpj = (j: string) => j.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
 export const waLink = (t: string) => `https://wa.me/55${t.replace(/\D/g, "")}`;
 export const telLink = (t: string) => `tel:+55${t.replace(/\D/g, "")}`;
+
+/** "@loja", "instagram.com/loja/" ou link completo → https://www.instagram.com/loja/ (ou "" se inválido). */
+export function igUrl(v?: string): string {
+  const s = (v ?? "").trim(); if (!s) return "";
+  const m = s.match(/instagram\.com\/([A-Za-z0-9._]+)/i) ?? s.match(/^@?([A-Za-z0-9._]{2,30})$/); return m ? `https://www.instagram.com/${m[1].replace(/\/$/, "")}/` : "";
+}
+export function siteUrl(v?: string): string {
+  const s = (v ?? "").trim(); if (!s || /\s/.test(s)) return ""; const u = /^https?:\/\//i.test(s) ? s : `https://${s}`;
+  try { const x = new URL(u); return x.hostname.includes(".") ? x.toString() : ""; } catch { return ""; }
+}
+/** Busca no Google já restrita ao Instagram / ao site oficial (não é link direto: a base da Receita não traz redes sociais). */
+export const igSearch = (nome: string, cidade: string) => `https://www.google.com/search?q=${encodeURIComponent(`"${nome}" ${cidade} site:instagram.com`)}`;
+export const siteSearch = (nome: string, cidade: string) => `https://www.google.com/search?q=${encodeURIComponent(`"${nome}" ${cidade} site oficial`)}`;
